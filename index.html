@@ -2690,9 +2690,8 @@ function collection(){
    <div class="legend"><span><i style="--c:var(--q)"></i>Kvarky</span><span><i style="--c:var(--l)"></i>Leptony</span><span><i style="--c:var(--b)"></i>Vektorové bosony</span><span><i style="--c:var(--h)"></i>Skalární boson</span><span>I–III = generace</span></div>
    <p class="hint">${UI.bosons_note}</p><p class="hint">${UI.cookie_note}</p><p class="hint">${HATKEY}</p>
    ${c?`<h2 class="sub">Tvoje objevy</h2><div class="clist">${P.filter(p=>mem.caught[p.id]).map(p=>`<button class="ci" data-id="${p.id}" style="--fam:${FAM[p.fam].c}">${sprite(p)}<div><b>${p.name}</b><span>${p.kr}</span></div></button>`).join('')}</div>`:''}
-   <div class="foot noprint"><button class="ghost" id="reset">Začít znovu</button><button class="ghost" id="reveal">Odhalit vše (test)</button><a href="#ukazka">Pro organizátory: ukázka bez QR kódů</a><a href="#tisk">QR kódy k tisku</a></div>`;
+   <div class="foot noprint"><button class="ghost" id="reset">Začít znovu</button></div>`;
   app.querySelectorAll('.tile.got,.ci').forEach(t=>t.addEventListener('click',()=>{location.hash=t.dataset.id}));
-  document.getElementById('reveal').addEventListener('click',()=>{P.forEach(p=>{if(!mem.caught[p.id])mem.caught[p.id]=Date.now()});save();pill();collection()});
   document.getElementById('reset').addEventListener('click',askReset);
   const nw=app.querySelector('.tile.new');if(nw)nw.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'});
   lastNew=null;
